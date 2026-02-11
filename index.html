@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For Janelle 🌷</title>
+  <meta name="description" content="A small note, with no pressure." />
+  <style>
+    :root{
+      --bg1:#0b0f17;
+      --bg2:#111827;
+      --card:#0f172a;
+      --text:#e5e7eb;
+      --muted:#a1a1aa;
+      --accent:#fb7185; /* rose */
+      --accent2:#a78bfa; /* soft purple */
+      --border: rgba(255,255,255,.12);
+      --shadow: 0 20px 60px rgba(0,0,0,.55);
+      --radius: 22px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100svh;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 800px at 20% 10%, rgba(167,139,250,.22), transparent 55%),
+        radial-gradient(1200px 800px at 90% 40%, rgba(251,113,133,.18), transparent 55%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+    .wrap{
+      width:min(680px, 100%);
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .topbar{
+      padding:16px 18px;
+      border-bottom:1px solid var(--border);
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .dot{
+      width:10px;height:10px;border-radius:50%;
+      background: rgba(251,113,133,.9);
+      box-shadow: 0 0 0 3px rgba(251,113,133,.18);
+    }
+    .title{
+      font-weight:700;
+      letter-spacing:.2px;
+    }
+    .content{
+      padding:28px 22px 22px;
+    }
+    h1{
+      margin:0 0 10px;
+      font-size: clamp(22px, 4vw, 34px);
+      line-height:1.15;
+    }
+    p{
+      margin:0 0 14px;
+      color: var(--text);
+      line-height:1.55;
+      font-size: 16px;
+    }
+    .muted{ color: var(--muted); }
+    .list{
+      margin:14px 0 0;
+      padding:0;
+      list-style:none;
+      display:grid;
+      gap:10px;
+    }
+    .pill{
+      border:1px solid var(--border);
+      border-radius: 14px;
+      padding:12px 12px;
+      background: rgba(15, 23, 42, .55);
+    }
+    .actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:18px;
+    }
+    button{
+      appearance:none;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      border-radius: 14px;
+      padding:12px 14px;
+      font-size:15px;
+      cursor:pointer;
+      transition: transform .08s ease, background .2s ease, border-color .2s ease;
+    }
+    button:hover{
+      background: rgba(255,255,255,.10);
+      border-color: rgba(255,255,255,.2);
+      transform: translateY(-1px);
+    }
+    .primary{
+      border-color: rgba(251,113,133,.55);
+      background: linear-gradient(135deg, rgba(251,113,133,.22), rgba(167,139,250,.18));
+    }
+    .primary:hover{
+      border-color: rgba(251,113,133,.85);
+      background: linear-gradient(135deg, rgba(251,113,133,.30), rgba(167,139,250,.22));
+    }
+    .footer{
+      padding:14px 22px 20px;
+      border-top:1px solid var(--border);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .progress{
+      display:flex;
+      gap:6px;
+      align-items:center;
+    }
+    .bar{
+      width:26px;
+      height:6px;
+      border-radius:999px;
+      background: rgba(255,255,255,.12);
+      overflow:hidden;
+    }
+    .bar > i{
+      display:block;
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, rgba(251,113,133,.95), rgba(167,139,250,.95));
+      border-radius:999px;
+      transition: width .25s ease;
+    }
+    .hidden{ display:none; }
+
+    /* tiny floating hearts background */
+    .floaters{
+      position:absolute; inset:0;
+      pointer-events:none;
+      opacity:.55;
+      filter: blur(.0px);
+    }
+    .floater{
+      position:absolute;
+      font-size: 18px;
+      opacity:.0;
+      animation: rise 7s linear infinite;
+    }
+    @keyframes rise{
+      0%{ transform: translateY(20px); opacity:0; }
+      10%{ opacity:.5; }
+      70%{ opacity:.4; }
+      100%{ transform: translateY(-520px); opacity:0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="floaters" aria-hidden="true" id="floaters"></div>
+
+      <div class="topbar">
+        <span class="dot"></span>
+        <div class="title">A small note</div>
+      </div>
+
+      <!-- Screen 1 -->
+      <section class="content" data-screen="1">
+        <h1>Hey Janelle 🌷</h1>
+        <p class="muted">I made something small, just for you.</p>
+        <div class="actions">
+          <button class="primary" data-next>Take a look</button>
+        </div>
+      </section>
+
+      <!-- Screen 2 -->
+      <section class="content hidden" data-screen="2">
+        <h1>A small note</h1>
+        <p class="muted">No pressure. No expectations. Just something gentle.</p>
+
+        <ul class="list">
+          <li class="pill">One thing I appreciate about you: your softness — even when life feels heavy.</li>
+          <li class="pill">One thing I admire: how you keep showing up as yourself.</li>
+          <li class="pill">One thing I hope: that you always feel safe and cared for.</li>
+        </ul>
+
+        <div class="actions">
+          <button data-back>Back</button>
+          <button class="primary" data-next>Next</button>
+        </div>
+      </section>
+
+      <!-- Screen 3 -->
+      <section class="content hidden" data-screen="3">
+        <h1>A gentle question…</h1>
+        <p>If you feel up to it, I’d really enjoy spending a little time with you on Valentine’s Day.</p>
+        <p class="muted">Whatever you choose is completely okay.</p>
+
+        <div class="actions">
+          <button class="primary" data-answer="yes">I’d like that 😊</button>
+          <button data-answer="maybe">Maybe another time</button>
+          <button data-answer="read">I just wanted to read this</button>
+        </div>
+      </section>
+
+      <!-- Screen 4 -->
+      <section class="content hidden" data-screen="4">
+        <h1 id="resultTitle">🤍</h1>
+        <p id="resultText" class="muted"></p>
+
+        <div class="actions">
+          <button class="primary" id="copyBtn">Copy a message to send</button>
+          <button data-restart>Start over</button>
+        </div>
+      </section>
+
+      <div class="footer">
+        <div class="progress" aria-label="progress">
+          <div class="bar"><i id="p1"></i></div>
+          <div class="bar"><i id="p2"></i></div>
+          <div class="bar"><i id="p3"></i></div>
+          <div class="bar"><i id="p4"></i></div>
+        </div>
+        <div id="stepText">Step 1 of 4</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const screens = Array.from(document.querySelectorAll("[data-screen]"));
+    const stepText = document.getElementById("stepText");
+    const bars = [null, "p1","p2","p3","p4"].map(id => id ? document.getElementById(id) : null);
+
+    let step = 1;
+    let lastAnswer = "read";
+
+    function setProgress(n){
+      stepText.textContent = `Step ${n} of 4`;
+      for(let i=1;i<=4;i++){
+        bars[i].style.width = (i <= n ? "100%" : "0%");
+      }
+    }
+
+    function show(n){
+      step = n;
+      screens.forEach(s => s.classList.toggle("hidden", Number(s.dataset.screen) !== n));
+      setProgress(n);
+    }
+
+    document.addEventListener("click", async (e) => {
+      const t = e.target.closest("button");
+      if(!t) return;
+
+      if(t.hasAttribute("data-next")){
+        show(Math.min(4, step + 1));
+      }
+      if(t.hasAttribute("data-back")){
+        show(Math.max(1, step - 1));
+      }
+      if(t.hasAttribute("data-restart")){
+        show(1);
+      }
+      if(t.hasAttribute("data-answer")){
+        lastAnswer = t.getAttribute("data-answer");
+        renderResult(lastAnswer);
+        show(4);
+      }
+    });
+
+    const resultTitle = document.getElementById("resultTitle");
+    const resultText = document.getElementById("resultText");
+    const copyBtn = document.getElementById("copyBtn");
+
+    function renderResult(answer){
+      let title = "🤍";
+      let text = "";
+      let copy = "";
+
+      if(answer === "yes"){
+        title = "That made me smile 🤍";
+        text  = "No pressure — we can keep it simple. Text me what time feels good for you.";
+        copy  = "Aww 🥺🤍 that made me smile. No pressure at all—let’s keep it simple. What time feels good for you on Valentine’s Day?";
+      } else if(answer === "maybe"){
+        title = "That’s okay 🤍";
+        text  = "Thank you for being honest. I’m still glad you read this.";
+        copy  = "That’s okay 🤍 thank you for being honest. I’m still glad you took a moment to read it.";
+      } else {
+        title = "Thank you for reading 🤍";
+        text  = "That’s enough for me. I just wanted you to feel appreciated today.";
+        copy  = "Thank you for reading 🤍 that’s enough for me. I just wanted you to feel appreciated today.";
+      }
+
+      resultTitle.textContent = title;
+      resultText.textContent = text;
+
+      copyBtn.onclick = async () => {
+        try{
+          await navigator.clipboard.writeText(copy);
+          copyBtn.textContent = "Copied ✅";
+          setTimeout(() => copyBtn.textContent = "Copy a message to send", 1500);
+        }catch{
+          alert("Copy didn’t work on this device—no worries, you can select the text manually.");
+        }
+      };
+    }
+
+    // floating hearts (subtle)
+    const floaters = document.getElementById("floaters");
+    const hearts = ["🤍","💗","🌷","✨"];
+    for(let i=0;i<14;i++){
+      const s = document.createElement("span");
+      s.className = "floater";
+      s.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+      s.style.left = Math.floor(Math.random()*100) + "%";
+      s.style.bottom = (-10 - Math.random()*120) + "px";
+      s.style.animationDelay = (Math.random()*6) + "s";
+      s.style.fontSize = (14 + Math.random()*14) + "px";
+      floaters.appendChild(s);
+    }
+
+    // init
+    show(1);
+  </script>
+</body>
+</html>
